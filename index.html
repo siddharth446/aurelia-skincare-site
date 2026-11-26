@@ -3,260 +3,671 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aurelia — a concept D2C skincare house. Editorial design study with CSS-drawn bottles, sample routines, and honest concept copy.">
-  <meta name="theme-color" content="#f4ecdf">
-  <title>Aurelia — Skin, in its own time</title>
+  <meta name="description" content="Veloura Parfums — Haute French perfumery crafting timeless fragrances in Grasse. Explore Eau de Parfum, Extrait de Parfum, and bespoke discovery coffrets.">
+  <meta property="og:title" content="Veloura Parfums — Scents That Leave a Legacy">
+  <meta property="og:description" content="Veloura Parfums creates timeless French fragrances that celebrate elegance, craftsmanship, and unforgettable presence.">
+  <meta name="theme-color" content="#4A111D">
+  <title>Veloura Parfums — Scents That Leave a Legacy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="bar">
-    <div class="bar__inner">
-      <nav class="bar__side" aria-label="Shop sections">
-        <a href="#collection">Shop</a>
-        <a href="#rituals">Rituals</a>
+  <!-- ======== TOP ANNOUNCEMENT STRIP ======== -->
+  <div class="announce-bar" id="announceBar" role="region" aria-label="Promotions">
+    <div class="announce-bar__inner">
+      <p class="announce-bar__text">
+        <span>Complimentary Shipping on Orders Over $75</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Complimentary Sample with Every Order</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Luxury Gift Wrapping Included</span>
+      </p>
+      <button type="button" class="announce-bar__close" id="closeAnnounce" aria-label="Dismiss announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======== HEADER NAVIGATION ======== -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#featured">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#olfactory">Note Explorer</a>
+        <a href="#story">Our Craft</a>
+        <a href="#journal">Journal</a>
       </nav>
-      <a href="#" class="wordmark" aria-label="Aurelia home">AURELIA</a>
-      <div class="bar__side bar__side--right">
-        <a href="#story">Story</a>
-        <a href="#faq" class="bar__cart" aria-label="Concept note: cart is not functional">Bag (0)</a>
+
+      <a href="#top" class="brand-wordmark" aria-label="Veloura Parfums home">
+        <span class="brand-wordmark__main">Veloura</span>
+        <span class="brand-wordmark__sub">PARFUMS</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="searchOpenBtn" aria-label="Search fragrances">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="wishlistFilterBtn" aria-label="Show saved fragrances">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.5-9.2C1.1 8 3 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.8 1.5-1.7 3.2-2.8 5.2-2.8 3.8 0 5.7 3.5 4.3 6.8-2 4.5-9.5 9.2-9.5 9.2Z"/></svg>
+          <span class="icon-btn__count" id="wishlistCount">0</span>
+        </button>
+        <button type="button" class="bag-trigger" id="bagOpenBtn" aria-label="Open shopping bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span>Bag (<span id="bagCount">0</span>)</span>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile slide drawer nav -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#featured">Shop All Fragrances</a>
+      <a href="#collections">Shop by Collection</a>
+      <a href="#olfactory">Olfactory Note Explorer</a>
+      <a href="#story">Our Heritage &amp; Craft</a>
+      <a href="#discovery">Discovery Coffret</a>
+      <a href="#journal">The Veloura Journal</a>
     </div>
   </header>
 
   <main id="main">
-    <!-- ======== HERO ======== -->
-    <section class="hero">
-      <div class="hero__text">
-        <p class="hero__over reveal-line">A concept house of skincare — est. nowhere, yet</p>
-        <h1 class="hero__title" aria-label="Skin, in its own time.">
-          <span class="word">Skin,</span>
-          <span class="word word--italic">in&nbsp;its</span>
-          <span class="word">own&nbsp;time.</span>
-        </h1>
-        <p class="hero__sub">Slow actives, soft rituals, and a shelf that looks like the bathroom it lives in. This is an editorial design study — the products, prices and “stock” below are invented.</p>
+    <!-- ======== HERO CAMPAIGN ======== -->
+    <section class="hero" id="top">
+      <div class="hero__media">
+        <img
+          src="src/assets/images/veloura_hero_bottles_1795716965947.jpg"
+          alt="Three faceted Veloura Parfums luxury glass flacons resting on sunlit travertine marble beside rose petals and a gilt mirror"
+          class="hero__img"
+          referrerpolicy="no-referrer"
+        >
+        <div class="hero__scrim" aria-hidden="true"></div>
       </div>
 
-      <!-- CSS-drawn hero bottle trio -->
-      <div class="hero__stage" aria-hidden="true">
-        <div class="pedestal pedestal--l">
-          <div class="bottle bottle--amber bottle--tall"><span class="bottle__cap"></span><span class="bottle__label"><em>No. 03</em></span></div>
+      <div class="hero__content container">
+        <div class="hero__copy">
+          <p class="eyebrow">Crafted to Captivate</p>
+          <h1 class="hero__title">Scents that<br>leave a legacy.</h1>
+          <p class="hero__subtitle">
+            Veloura Parfums creates timeless French fragrances that celebrate elegance, quiet confidence, and unforgettable presence.
+          </p>
+          <div class="hero__ctas">
+            <a href="#featured" class="btn btn--primary">Discover the Collection</a>
+            <a href="#olfactory" class="btn btn--ghost">Explore Scent Notes</a>
+          </div>
         </div>
-        <div class="pedestal pedestal--c">
-          <div class="jar"><span class="jar__lid"></span><span class="jar__label">Crème&nbsp;Veil</span></div>
-        </div>
-        <div class="pedestal pedestal--r">
-          <div class="bottle bottle--cream bottle--pipette"><span class="bottle__dropper"></span><span class="bottle__label"><em>No. 01</em></span></div>
-        </div>
-        <span class="hero__sun" aria-hidden="true"></span>
       </div>
 
-      <a class="hero__scroll" href="#collection">Scroll <span aria-hidden="true">↓</span></a>
+      <!-- Frosted glass trust strip -->
+      <div class="hero-pillars">
+        <div class="hero-pillars__inner container">
+          <div class="pillar-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <div>
+              <strong>Clean Ingredients</strong>
+              <span>Phthalate &amp; paraben free</span>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+            <div>
+              <strong>Long-Lasting Performance</strong>
+              <span>Up to 12 hours on skin</span>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            <div>
+              <strong>Made in France</strong>
+              <span>Macerated in Grasse</span>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg>
+            <div>
+              <strong>Luxury Packaging</strong>
+              <span>Engraved flacons &amp; silk box</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ======== INGREDIENT MARQUEE ======== -->
-    <section class="marquee-band" aria-label="Featured ingredient names">
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track" id="marqueeTrack">
-          <span>Niacinamide 5%</span><span class="sep">✳</span>
-          <span>Squalane</span><span class="sep">✳</span>
-          <span>Bakuchiol</span><span class="sep">✳</span>
-          <span>Azelaic Acid 10%</span><span class="sep">✳</span>
-          <span>Ceramide NP</span><span class="sep">✳</span>
-          <span>Panthenol</span><span class="sep">✳</span>
-          <span>Centella Asiatica</span><span class="sep">✳</span>
-          <span>Glycerin, honestly</span><span class="sep">✳</span>
+    <!-- ======== SHOP BY COLLECTION ======== -->
+    <section class="section collections" id="collections">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__ornament" aria-hidden="true"><span></span><i>♦</i><span></span></div>
+          <h2>Shop by Collection</h2>
+          <p class="section-heading__sub">Four distinct olfactory chapters, each composed around a rare botanical signature.</p>
         </div>
-      </div>
-      <p class="sr-only">Ingredient list: niacinamide, squalane, bakuchiol, azelaic acid, ceramide NP, panthenol, centella asiatica, glycerin.</p>
-    </section>
 
-    <!-- ======== COLLECTION ======== -->
-    <section class="collection" id="collection">
-      <div class="collection__head reveal">
-        <p class="overline">The imaginary shelf</p>
-        <h2>Six products,<br>drawn in CSS.</h2>
-        <p class="collection__note">Every bottle on this page is HTML and CSS — no photography was used in this concept. Prices are sample figures.</p>
-      </div>
-
-      <ul class="grid" role="list">
-        <li class="card reveal" role="listitem">
-          <div class="card__art card__art--1">
-            <div class="bottle bottle--pipette bottle--glass"><span class="bottle__dropper"></span><span class="bottle__label"><em>No. 01</em></span></div>
-          </div>
-          <div class="card__body">
-            <p class="card__kicker">Morning serum</p>
-            <h3>First Light</h3>
-            <p class="card__desc">Niacinamide + squalane, weightless. The one you'll stop noticing because your skin stopped arguing.</p>
-            <p class="card__foot"><span class="card__price">$38</span><button class="card__btn" type="button" data-name="First Light">Add — sample</button></p>
-          </div>
-        </li>
-        <li class="card reveal" role="listitem">
-          <div class="card__art card__art--2">
-            <div class="tube"><span class="tube__crimp"></span><span class="tube__cap"></span><span class="tube__label">Melt&nbsp;Cleanser</span></div>
-          </div>
-          <div class="card__body">
-            <p class="card__kicker">Cleanser</p>
-            <h3>Melt</h3>
-            <p class="card__desc">Oil-to-milk cleanse for the end of loud days. Fragrance-free, opinion-free.</p>
-            <p class="card__foot"><span class="card__price">$24</span><button class="card__btn" type="button" data-name="Melt">Add — sample</button></p>
-          </div>
-        </li>
-        <li class="card reveal" role="listitem">
-          <div class="card__art card__art--3">
-            <div class="jar jar--wide"><span class="jar__lid"></span><span class="jar__label">Crème&nbsp;Veil</span></div>
-          </div>
-          <div class="card__body">
-            <p class="card__kicker">Moisturiser</p>
-            <h3>Crème Veil</h3>
-            <p class="card__desc">Ceramide barrier cream with the finish of a good paperback cover. Sits under everything.</p>
-            <p class="card__foot"><span class="card__price">$42</span><button class="card__btn" type="button" data-name="Crème Veil">Add — sample</button></p>
-          </div>
-        </li>
-        <li class="card reveal" role="listitem">
-          <div class="card__art card__art--4">
-            <div class="bottle bottle--amber bottle--tall"><span class="bottle__cap"></span><span class="bottle__label"><em>No. 03</em></span></div>
-          </div>
-          <div class="card__body">
-            <p class="card__kicker">Night active</p>
-            <h3>Night Shift</h3>
-            <p class="card__desc">Bakuchiol, the retinol-alike that kept the good habits and dropped the tantrums.</p>
-            <p class="card__foot"><span class="card__price">$46</span><button class="card__btn" type="button" data-name="Night Shift">Add — sample</button></p>
-          </div>
-        </li>
-        <li class="card reveal" role="listitem">
-          <div class="card__art card__art--5">
-            <div class="dropper-mini"><span class="dropper-mini__bulb"></span><span class="dropper-mini__body">Azelaic&nbsp;10</span></div>
-          </div>
-          <div class="card__body">
-            <p class="card__kicker">Spot treatment</p>
-            <h3>Quiet Azelaic</h3>
-            <p class="card__desc">10% azelaic suspension for redness that shows up uninvited and should leave early.</p>
-            <p class="card__foot"><span class="card__price">$29</span><button class="card__btn" type="button" data-name="Quiet Azelaic">Add — sample</button></p>
-          </div>
-        </li>
-        <li class="card reveal" role="listitem">
-          <div class="card__art card__art--6">
-            <div class="mist"><span class="mist__nozzle"></span><span class="mist__label">Rosewater&nbsp;Mist</span></div>
-          </div>
-          <div class="card__body">
-            <p class="card__kicker">Facial mist</p>
-            <h3>Interlude</h3>
-            <p class="card__desc">A mist that's mostly centella and mostly water, which is exactly what that means.</p>
-            <p class="card__foot"><span class="card__price">$18</span><button class="card__btn" type="button" data-name="Interlude">Add — sample</button></p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ======== RITUALS / HOW IT WORKS ======== -->
-    <section class="rituals" id="rituals">
-      <div class="rituals__inner">
-        <div class="rituals__copy reveal">
-          <p class="overline">Sample rituals</p>
-          <h2>Three steps, twice, and then stop thinking about it.</h2>
-          <p>Skin routines fail when they're quizzes. The concept ships two — one for waking up, one for winding down — and nothing else unless you go looking.</p>
-        </div>
-        <div class="rituals__cols">
-          <article class="ritual reveal">
-            <header><span class="ritual__sun" aria-hidden="true"></span><h3>A.M. — First Light ritual</h3></header>
-            <ol>
-              <li><strong>Melt</strong> — thirty seconds on dry skin, water after. Nothing squeaks.</li>
-              <li><strong>First Light</strong> — four drops, pressed in not rubbed.</li>
-              <li><strong>Crème Veil</strong> — a pea, and SPF over it, always, this is the whole sermon.</li>
-            </ol>
-            <p class="ritual__time">≈ 2 min</p>
+        <div class="collection-grid">
+          <article class="col-card col-card--dark reveal" data-collection="floral">
+            <img src="src/assets/images/veloura_col_floral_1795716966395.jpg" alt="Ivory and blush garden roses for the Floral Bouquets collection" referrerpolicy="no-referrer">
+            <div class="col-card__scrim" aria-hidden="true"></div>
+            <div class="col-card__content">
+              <h3>Floral<br>Bouquets</h3>
+              <p>Soft. Romantic. Timeless.</p>
+              <button type="button" class="btn btn--card" data-filter-jump="floral">Shop Now</button>
+            </div>
           </article>
-          <article class="ritual reveal">
-            <header><span class="ritual__moon" aria-hidden="true"></span><h3>P.M. — Night Shift ritual</h3></header>
-            <ol>
-              <li><strong>Melt</strong> — a second pass if the day wore makeup.</li>
-              <li><strong>Night Shift</strong> — two drops, twice a week at first. Skin keeps a calendar too.</li>
-              <li><strong>Crème Veil</strong> — a little more than morning. You're not going anywhere.</li>
-            </ol>
-            <p class="ritual__time">≈ 3 min</p>
+
+          <article class="col-card col-card--rose reveal" data-collection="sensual">
+            <img src="src/assets/images/veloura_col_sensual_1795716966738.jpg" alt="Delicate pink sakura and rose blossoms for Warm and Sensual fragrances" referrerpolicy="no-referrer">
+            <div class="col-card__scrim col-card__scrim--rose" aria-hidden="true"></div>
+            <div class="col-card__content">
+              <h3>Warm &amp;<br>Sensual</h3>
+              <p>Rich. Alluring. Addictive.</p>
+              <button type="button" class="btn btn--card" data-filter-jump="sensual">Shop Now</button>
+            </div>
+          </article>
+
+          <article class="col-card col-card--deep reveal" data-collection="fresh">
+            <img src="src/assets/images/veloura_col_fresh_1795716967255.jpg" alt="Fresh green bergamot leaves, vanilla pods, and white jasmine blossoms" referrerpolicy="no-referrer">
+            <div class="col-card__scrim" aria-hidden="true"></div>
+            <div class="col-card__content">
+              <h3>Fresh &amp;<br>Radiant</h3>
+              <p>Light. Elegant. Uplifting.</p>
+              <button type="button" class="btn btn--card" data-filter-jump="fresh">Shop Now</button>
+            </div>
+          </article>
+
+          <article class="col-card col-card--gold reveal" data-collection="exclusive">
+            <img src="src/assets/images/veloura_col_exclusive_1795716967570.jpg" alt="White gardenia and jasmine blooms bathed in golden-hour desert sand" referrerpolicy="no-referrer">
+            <div class="col-card__scrim col-card__scrim--gold" aria-hidden="true"></div>
+            <div class="col-card__content">
+              <h3>Exclusive<br>Collection</h3>
+              <p>Rare. Unique. Unforgettable.</p>
+              <button type="button" class="btn btn--card" data-filter-jump="exclusive">Shop Now</button>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ======== STORY ======== -->
-    <section class="story" id="story">
-      <div class="story__inner">
-        <blockquote class="reveal">
-          <p>“We named the company after a grandmother's garden, not a laboratory. The bottles are the ones you'd leave on the counter.”</p>
-          <footer>— invented founder line, written for this concept</footer>
-        </blockquote>
-        <div class="story__facts">
-          <div class="fact reveal"><span class="fact__n">6</span><p>products in the concept range — deliberately short</p></div>
-          <div class="fact reveal"><span class="fact__n">0</span><p>photographs used; every visual is drawn with CSS</p></div>
-          <div class="fact reveal"><span class="fact__n">2</span><p>rituals, morning and night, no quizzes required</p></div>
-          <div class="fact reveal"><span class="fact__n">100%</span><p>of claims on this page are labeled as concept copy</p></div>
+    <!-- ======== FEATURED FRAGRANCES ======== -->
+    <section class="section featured" id="featured">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__ornament" aria-hidden="true"><span></span><i>♦</i><span></span></div>
+          <h2>Featured Fragrances</h2>
+          <p class="section-heading__sub">Select a silhouette to inspect its olfactory notes, concentration, and bottle size.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter fragrances by collection">
+          <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All Fragrances</button>
+          <button type="button" class="filter-tab" data-filter="floral" role="tab" aria-selected="false">Floral Bouquets</button>
+          <button type="button" class="filter-tab" data-filter="sensual" role="tab" aria-selected="false">Warm &amp; Sensual</button>
+          <button type="button" class="filter-tab" data-filter="fresh" role="tab" aria-selected="false">Fresh &amp; Radiant</button>
+          <button type="button" class="filter-tab" data-filter="exclusive" role="tab" aria-selected="false">Exclusive</button>
+          <button type="button" class="filter-tab" data-filter="saved" role="tab" aria-selected="false">Saved</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Cards hydrated & interactively managed by script.js -->
+        </div>
+
+        <div class="featured__footer reveal">
+          <button type="button" class="text-link" id="viewAllBtn">View All Fragrances <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </section>
 
-    <!-- ======== FAQ ======== -->
-    <section class="faq" id="faq">
-      <div class="faq__inner">
-        <div class="faq__head reveal">
-          <p class="overline">Before you ask</p>
-          <h2>Questions, answered without marketing gloss</h2>
+    <!-- ======== OUR STORY & HERITAGE ======== -->
+    <section class="section story" id="story">
+      <div class="container">
+        <div class="story-split">
+          <div class="story-split__copy reveal">
+            <p class="eyebrow">Our Story</p>
+            <h2>The art of fine fragrance is our heritage.</h2>
+            <p class="story-split__lead">
+              At Veloura Parfums, every scent is a work of art — meticulously composed and cold-macerated in France using the world’s finest botanical absolutes.
+            </p>
+            <p>
+              From hand-harvested Damask roses at first light to ethically cured Madagascar bourbon vanilla, we believe in timeless elegance, sustainable luxury, and the quiet emotion that only a true signature scent can evoke.
+            </p>
+            <div class="story-split__actions">
+              <a href="#olfactory" class="btn btn--primary">Explore Scent Architecture</a>
+              <a href="#discovery" class="btn btn--outline">Order Discovery Coffret</a>
+            </div>
+          </div>
+
+          <div class="story-split__media reveal">
+            <div class="story-frame">
+              <img
+                src="src/assets/images/veloura_craft_flatlay_1795717027211.jpg"
+                alt="Burgundy Veloura bottle arranged on pale travertine stone alongside crimson roses, vanilla pods, blood orange, and amber resin"
+                class="parallax-img"
+                referrerpolicy="no-referrer"
+              >
+            </div>
+          </div>
         </div>
-        <div class="faq__list reveal">
-          <details>
-            <summary>Can I actually order Aurelia?</summary>
-            <div class="faq__a"><p>No — Aurelia is a studio concept build. The products, prices, and founder quote are invented to demonstrate e-commerce design craft. The “Add — sample” buttons count items for the demo but nothing ships.</p></div>
-          </details>
-          <details>
-            <summary>Are the bottle illustrations real product renders?</summary>
-            <div class="faq__a"><p>They're real CSS. Each bottle, jar, tube and mist is built from divs, gradients and border-radius — zoom in and the edges are still vector-sharp because they are literally geometry, not pixels.</p></div>
-          </details>
-          <details>
-            <summary>Why so few products?</summary>
-            <div class="faq__a"><p>Because a concept gets to ignore assortment pressure. Six SKUs is the argument: a shelf you can read in ten seconds beats a catalog of duplicates at different prices.</p></div>
-          </details>
-          <details>
-            <summary>Do the ingredient percentages mean anything?</summary>
-            <div class="faq__a"><p>They're plausible figures chosen for the copy design — niacinamide and azelaic at commonly used cosmetic ranges. No formula exists to test, so treat them as typography with numbers in it.</p></div>
-          </details>
-          <details>
-            <summary>What's the shipping and returns policy?</summary>
-            <div class="faq__a"><p>For a concept: imaginary. The design decision it lets us show is the boring trust furniture — free-threshold bar, 30-day language, and a bag that behaves — done tastefully instead of shoutily.</p></div>
-          </details>
+
+        <div class="craft-pillars reveal">
+          <div class="craft-pillar">
+            <span class="craft-pillar__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>
+            </span>
+            <div>
+              <h3>Finest Ingredients</h3>
+              <p>Sourced responsibly from heritage growers in Grasse, Calabria, and Madagascar.</p>
+            </div>
+          </div>
+          <div class="craft-pillar">
+            <span class="craft-pillar__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </span>
+            <div>
+              <h3>Expert Artisans</h3>
+              <p>Blended in small batches by master French noses with decades at the organ.</p>
+            </div>
+          </div>
+          <div class="craft-pillar">
+            <span class="craft-pillar__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22c4.5-3 7-7.2 7-11.5C19 5.5 15.8 3 12 3S5 5.5 5 10.5C5 14.8 7.5 19 12 22Z"/><path d="M12 10v6"/></svg>
+            </span>
+            <div>
+              <h3>Sustainable Luxury</h3>
+              <p>Refillable heavyweight glass flacons and FSC-certified linen coffrets.</p>
+            </div>
+          </div>
+          <div class="craft-pillar">
+            <span class="craft-pillar__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg>
+            </span>
+            <div>
+              <h3>Timeless Quality</h3>
+              <p>Aged for 90 days in dark glass to achieve seamless, velvety dry-down.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ======== CLOSING ======== -->
-    <section class="finale">
-      <div class="finale__inner reveal">
-        <h2>Aurelia, in one line:<br><em>a shelf you'd keep the door open for.</em></h2>
-        <p class="finale__cta"><a href="#collection">Back to the imaginary shelf</a></p>
+    <!-- ======== INTERACTIVE OLFACTORY PYRAMID EXPLORER ======== -->
+    <section class="section olfactory" id="olfactory">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__ornament" aria-hidden="true"><span></span><i>♦</i><span></span></div>
+          <h2>Olfactory Architecture</h2>
+          <p class="section-heading__sub">Decode the three-tier note pyramid, oil concentration, and skin longevity of our signature creations.</p>
+        </div>
+
+        <div class="olfactory-panel reveal">
+          <div class="olfactory-selector" id="olfactorySelector" role="tablist" aria-label="Choose fragrance architecture">
+            <!-- Buttons populated by script.js -->
+          </div>
+
+          <div class="olfactory-stage" id="olfactoryStage">
+            <!-- Left: Interactive Geometric Pyramid Diagram -->
+            <div class="pyramid-visual">
+              <svg class="pyramid-svg" viewBox="0 0 420 340" role="img" aria-label="Fragrance note pyramid diagram">
+                <defs>
+                  <linearGradient id="pyrTop" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#DFB982" stop-opacity="0.38"/>
+                    <stop offset="100%" stop-color="#C8A165" stop-opacity="0.16"/>
+                  </linearGradient>
+                  <linearGradient id="pyrHeart" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#C79A99" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#9A5461" stop-opacity="0.22"/>
+                  </linearGradient>
+                  <linearGradient id="pyrBase" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6B1D2F" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#4A111D" stop-opacity="0.5"/>
+                  </linearGradient>
+                </defs>
+                <!-- Outer subtle guide lines -->
+                <polygon points="210,20 390,310 30,310" fill="none" stroke="rgba(74,17,29,0.16)" stroke-width="1"/>
+                <!-- Top tier -->
+                <polygon class="pyr-tier is-active" data-tier="top" points="210,24 270,120 150,120" fill="url(#pyrTop)" stroke="#C8A165" stroke-width="1.4"/>
+                <!-- Heart tier -->
+                <polygon class="pyr-tier" data-tier="heart" points="146,126 274,126 330,214 90,214" fill="url(#pyrHeart)" stroke="#9A5461" stroke-width="1.4"/>
+                <!-- Base tier -->
+                <polygon class="pyr-tier" data-tier="base" points="86,220 334,220 386,306 34,306" fill="url(#pyrBase)" stroke="#4A111D" stroke-width="1.4"/>
+
+                <text x="210" y="92" text-anchor="middle" class="pyr-label">TOP NOTES</text>
+                <text x="210" y="176" text-anchor="middle" class="pyr-label">HEART NOTES</text>
+                <text x="210" y="270" text-anchor="middle" class="pyr-label pyr-label--light">BASE NOTES</text>
+              </svg>
+              <p class="pyramid-hint">Click any tier above to highlight its botanical profile</p>
+            </div>
+
+            <!-- Right: Dynamic Scent Dossier -->
+            <div class="olfactory-dossier" id="olfactoryDossier">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 20% OFF PROMOTIONAL BANNER ======== -->
+    <section class="promo-band" aria-label="Limited Time Offer">
+      <div class="container promo-band__inner">
+        <div class="promo-band__offer">
+          <span class="promo-band__pct">20<small>%</small></span>
+          <span class="promo-band__off">OFF</span>
+        </div>
+
+        <div class="promo-band__copy">
+          <h2>Because you deserve something exquisite.</h2>
+          <p>Enjoy 20% off your entire order for a limited time using code <strong class="promo-code" id="promoCodeCopy" title="Click to apply code">VELOURA20</strong>.</p>
+        </div>
+
+        <div class="promo-band__cta">
+          <button type="button" class="btn btn--ivory" id="applyPromoBtn">Apply 20% &amp; Shop Sale</button>
+        </div>
+
+        <svg class="promo-band__floral" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+          <path d="M120 120c-10-25 5-55 30-70-20 5-38 22-45 42-2-24-18-45-42-55 18 18 25 42 20 65-22-14-48-14-68 0 24 2 45 14 58 32" stroke="rgba(250,247,244,0.22)" stroke-width="1.2"/>
+          <circle cx="114" cy="84" r="14" stroke="rgba(223,185,130,0.3)" stroke-width="1"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ======== DISCOVERY COFFRET & GRASSE ATELIER ======== -->
+    <section class="section discovery" id="discovery">
+      <div class="container">
+        <div class="discovery-grid reveal">
+          <div class="discovery-grid__media">
+            <img
+              src="src/assets/images/veloura_atelier_discovery_1795716971368.jpg"
+              alt="Veloura Parfums linen discovery coffret box with five glass sample vials and brass scent blotters on sunlit travertine"
+              referrerpolicy="no-referrer"
+            >
+          </div>
+
+          <div class="discovery-grid__panel">
+            <p class="eyebrow">The Atelier Experience</p>
+            <h2>The 5-Scent Discovery Coffret</h2>
+            <p class="discovery-grid__desc">
+              Experience every chapter of the Maison on your own skin before committing to a full flacon. Includes five 2ml glass atomizers, embossed blotter strips, and a <strong>$45 credit</strong> toward your next 50ml or 100ml bottle.
+            </p>
+
+            <div class="coffret-vials" id="coffretVials">
+              <div class="vial-chip is-selected" data-vial="L'Amour">
+                <span class="vial-chip__name">01 · L'Amour</span>
+                <span class="vial-chip__notes">Peony · Rose · Amber</span>
+              </div>
+              <div class="vial-chip is-selected" data-vial="Rose Noir">
+                <span class="vial-chip__name">02 · Rose Noir</span>
+                <span class="vial-chip__notes">Damask · Saffron · Oud</span>
+              </div>
+              <div class="vial-chip is-selected" data-vial="Eau de Lumière">
+                <span class="vial-chip__name">03 · Eau de Lumière</span>
+                <span class="vial-chip__notes">Bergamot · Neroli · Cedar</span>
+              </div>
+              <div class="vial-chip is-selected" data-vial="Jardin Secrète">
+                <span class="vial-chip__name">04 · Jardin Secrète</span>
+                <span class="vial-chip__notes">White Peach · Jasmine · Musk</span>
+              </div>
+              <div class="vial-chip is-selected" data-vial="Veloura Intense">
+                <span class="vial-chip__name">05 · Veloura Intense</span>
+                <span class="vial-chip__notes">Labdanum · Vanilla · Tonka</span>
+              </div>
+            </div>
+
+            <div class="discovery-grid__buy">
+              <div class="discovery-price">
+                <span class="discovery-price__amount">$45.00</span>
+                <span class="discovery-price__note">Redeemable $45 voucher included</span>
+              </div>
+              <button type="button" class="btn btn--primary" id="addDiscoveryBtn">Add Coffret to Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== THE VELOURA JOURNAL ======== -->
+    <section class="section journal" id="journal">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__ornament" aria-hidden="true"><span></span><i>♦</i><span></span></div>
+          <h2>The Veloura Journal</h2>
+          <p class="section-heading__sub">Notes from our Grasse perfumery atelier on raw harvests, maceration, and wearing scent with intention.</p>
+        </div>
+
+        <div class="journal-grid">
+          <article class="journal-card reveal" data-article="0">
+            <div class="journal-card__img">
+              <img src="src/assets/images/veloura_col_floral_1795716966395.jpg" alt="May roses harvested at dawn for parfum absolutes" referrerpolicy="no-referrer">
+            </div>
+            <div class="journal-card__body">
+              <p class="journal-card__meta">Ingredients · 4 min read</p>
+              <h3>Harvesting Centifolia Roses at Dawn in Grasse</h3>
+              <p>Why petals picked before 8 a.m. carry three times the luminous honeyed nuance of midday blooms.</p>
+              <button type="button" class="text-link journal-read-btn" data-article="0">Read Essay <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
+          <article class="journal-card reveal" data-article="1">
+            <div class="journal-card__img">
+              <img src="src/assets/images/veloura_col_fresh_1795716967255.jpg" alt="Whole vanilla pods, bergamot leaves, and glass apothecary flacon" referrerpolicy="no-referrer">
+            </div>
+            <div class="journal-card__body">
+              <p class="journal-card__meta">Craftsmanship · 5 min read</p>
+              <h3>Ninety Days in Dark Glass: The Quiet Art of Maceration</h3>
+              <p>How patience lets sharp citrus tops marry smoothly with resinous labdanum and aged sandalwood.</p>
+              <button type="button" class="text-link journal-read-btn" data-article="1">Read Essay <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
+          <article class="journal-card reveal" data-article="2">
+            <div class="journal-card__img">
+              <img src="src/assets/images/veloura_col_exclusive_1795716967570.jpg" alt="White gardenia and jasmine blossoms in golden light" referrerpolicy="no-referrer">
+            </div>
+            <div class="journal-card__body">
+              <p class="journal-card__meta">Rituals · 3 min read</p>
+              <h3>The Architecture of Sillage &amp; Skin Chemistry</h3>
+              <p>Where to mist, why never to rub your wrists, and how layering Extrait over warm skin transforms trail.</p>
+              <button type="button" class="text-link journal-read-btn" data-article="2">Read Essay <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== LOVED BY OUR CLIENTS ======== -->
+    <section class="section testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__ornament" aria-hidden="true"><span></span><i>♦</i><span></span></div>
+          <h2>Loved by Our Clients</h2>
+          <p class="section-heading__sub">4.94 out of 5 average rating across 1,280 verified fragrance collectors.</p>
+        </div>
+
+        <div class="testimonial-wrap reveal">
+          <button type="button" class="carousel-arrow carousel-arrow--prev" id="prevReviewBtn" aria-label="Previous testimonials">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <div class="testimonial-grid" id="testimonialGrid">
+            <!-- Rendered by script.js -->
+          </div>
+
+          <button type="button" class="carousel-arrow carousel-arrow--next" id="nextReviewBtn" aria-label="Next testimonials">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== NEWSLETTER BAND ======== -->
+    <section class="newsletter-band" aria-label="Newsletter signup">
+      <div class="container newsletter-band__inner">
+        <div class="newsletter-band__art" aria-hidden="true">
+          <img src="src/assets/images/veloura_col_sensual_1795716966738.jpg" alt="" referrerpolicy="no-referrer">
+        </div>
+
+        <div class="newsletter-band__copy">
+          <h2>Stay inspired &amp; be the first to know</h2>
+          <p>Exclusive small-batch releases, private invitations, and fragrance stories.</p>
+        </div>
+
+        <form class="newsletter-form" id="newsletterForm">
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsletterEmail" required placeholder="Enter your email address" autocomplete="email">
+          <button type="submit" class="btn btn--subscribe">Sign Me Up</button>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="foot__top">
-      <div class="foot__brand">
-        <p class="wordmark wordmark--small">AURELIA</p>
-        <p>A concept skincare house. Invented products, invented prices, honest labels saying so.</p>
+  <!-- ======== LUXURY FOOTER ======== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="brand-wordmark brand-wordmark--light">
+            <span class="brand-wordmark__main">Veloura</span>
+            <span class="brand-wordmark__sub">PARFUMS</span>
+          </p>
+          <p class="footer-brand__tag">Timeless fragrances.<br>Unforgettable you.</p>
+          <div class="footer-socials" aria-label="Social links">
+            <a href="#newsletterForm" aria-label="Instagram">IG</a>
+            <a href="#newsletterForm" aria-label="Facebook">FB</a>
+            <a href="#newsletterForm" aria-label="Pinterest">PI</a>
+            <a href="#newsletterForm" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Shop">
+          <h4>Shop</h4>
+          <a href="#featured">All Fragrances</a>
+          <a href="#featured">Bestsellers</a>
+          <a href="#discovery">Discovery Coffret</a>
+          <a href="#olfactory">Scent Architecture</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="Collections">
+          <h4>Collections</h4>
+          <a href="#collections">Floral Bouquets</a>
+          <a href="#collections">Warm &amp; Sensual</a>
+          <a href="#collections">Fresh &amp; Radiant</a>
+          <a href="#collections">Exclusive Collection</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="Customer Care">
+          <h4>Customer Care</h4>
+          <a href="#discovery">Shipping &amp; Delivery</a>
+          <a href="#discovery">Returns &amp; Exchanges</a>
+          <a href="#testimonials">Client Reviews</a>
+          <a href="#newsletterEmail">Private Concierge</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="About">
+          <h4>About</h4>
+          <a href="#story">Our Story</a>
+          <a href="#olfactory">Ingredients</a>
+          <a href="#story">Craftsmanship</a>
+          <a href="#journal">The Journal</a>
+        </nav>
+
+        <div class="footer-trust">
+          <div class="footer-trust__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 17H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11v13"/><path d="M14 9h5l3 4v4h-3"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+            <div><strong>Complimentary Shipping</strong><span>On orders over $75</span></div>
+          </div>
+          <div class="footer-trust__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <div><strong>Easy Returns</strong><span>30-day return policy</span></div>
+          </div>
+          <div class="footer-trust__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <div><strong>Secure Payments</strong><span>Shop with confidence</span></div>
+          </div>
+        </div>
       </div>
-      <nav aria-label="Explore"><h4>Explore</h4><a href="#collection">Collection</a><a href="#rituals">Rituals</a><a href="#story">Story</a><a href="#faq">FAQ</a></nav>
-      <nav aria-label="The fine print"><h4>Fine print</h4><a href="#faq">Not a real store</a><a href="#faq">Sample data policy</a></nav>
-      <nav aria-label="Studio"><h4>Built by</h4><a href="https://nexapulsestudio.netlify.app" rel="noopener">NexaPulse Studio</a><a href="https://github.com/siddharth446/aurelia-skincare-site" rel="noopener">Source on GitHub</a></nav>
-    </div>
-    <div class="foot__bottom">
-      <p>A studio concept build by <a href="https://nexapulsestudio.netlify.app" rel="noopener">NexaPulse Studio</a> — not a live client project. <a href="https://github.com/siddharth446/aurelia-skincare-site" rel="noopener">View source on GitHub.</a></p>
+
+      <div class="footer-bottom">
+        <p>© 2026 Veloura Parfums. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#story">Privacy Policy</a>
+          <span aria-hidden="true">·</span>
+          <a href="#story">Terms of Service</a>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <div class="bag-toast" id="bagToast" role="status" aria-live="polite"></div>
+  <!-- ======== SLIDE-OVER SHOPPING BAG DRAWER ======== -->
+  <div class="drawer-backdrop" id="bagBackdrop" hidden></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag" hidden>
+    <div class="bag-drawer__head">
+      <h2>Your Bag</h2>
+      <button type="button" class="close-btn" id="bagCloseBtn" aria-label="Close shopping bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="bag-drawer__shipping" id="shippingProgress">
+      <!-- Updated dynamically -->
+    </div>
+
+    <div class="bag-drawer__body" id="bagItems">
+      <!-- Cart items rendered dynamically -->
+    </div>
+
+    <div class="bag-drawer__foot" id="bagFooter">
+      <div class="bag-promo-row">
+        <input type="text" id="bagPromoInput" placeholder="Promo code (e.g. VELOURA20)" aria-label="Promo code">
+        <button type="button" id="bagPromoBtn">Apply</button>
+      </div>
+      <div class="bag-summary-line">
+        <span>Subtotal</span>
+        <span class="tabular" id="bagSubtotal">$0.00</span>
+      </div>
+      <div class="bag-summary-line bag-summary-line--discount" id="bagDiscountRow" hidden>
+        <span>Privilege Discount (20% — VELOURA20)</span>
+        <span class="tabular" id="bagDiscountVal">-$0.00</span>
+      </div>
+      <div class="bag-summary-line bag-summary-line--total">
+        <span>Estimated Total</span>
+        <span class="tabular" id="bagTotal">$0.00</span>
+      </div>
+      <button type="button" class="btn btn--primary btn--full" id="checkoutBtn">Complete Order</button>
+      <p class="bag-drawer__note">Complimentary gift wrap &amp; 2 sample vials included at checkout.</p>
+    </div>
+  </aside>
+
+  <!-- ======== QUICK-VIEW FRAGRANCE MODAL ======== -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="close-btn modal-close" id="modalCloseBtn" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-content" id="modalContent">
+        <!-- Populated by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== SEARCH OVERLAY ======== -->
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-overlay__box container">
+      <div class="search-overlay__bar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" id="searchInput" placeholder="Search by fragrance name or note (e.g. Rose, Vanilla, Oud, Bergamot)..." aria-label="Search fragrances">
+        <button type="button" class="close-btn" id="searchCloseBtn" aria-label="Close search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- ======== LIVE TOAST ======== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
