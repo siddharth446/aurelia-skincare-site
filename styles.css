@@ -1913,11 +1913,11 @@ h1, h2, h3, h4 {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Scroll Reveal */
+/* Scroll Reveal (always visible by default for zero-latency content availability) */
 .reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
 }
 .reveal.is-visible {
   opacity: 1;
